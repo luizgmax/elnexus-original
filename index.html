@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELNEXUS PREMIUM</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg-deep:#0a0010;
+  --bg-card:#110020;
+  --bg-card2:#1a0030;
+  --purple:#9b30ff;
+  --purple2:#c060ff;
+  --purple3:#6600cc;
+  --pink:#ff40cc;
+  --gold:#ffd700;
+  --text:#e0d0ff;
+  --text2:#a080cc;
+  --border:rgba(155,48,255,0.3);
+  --border2:rgba(155,48,255,0.6);
+  --green:#00ff88;
+  --red:#ff3355;
+  --orange:#ff8800;
+}
+body{
+  background:var(--bg-deep);
+  color:var(--text);
+  font-family:'Exo 2',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ===== BACKGROUND ANIMATION ===== */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 20%, rgba(100,0,200,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 80%, rgba(180,0,255,0.1) 0%, transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ===== TELA (SCREENS) ===== */
+.screen{display:none;min-height:100vh;padding:20px;position:relative;z-index:1;}
+.screen.active{display:flex;flex-direction:column;}
+
+/* ===== HEADER LOGO ===== */
+.logo-header{
+  text-align:center;
+  padding:30px 20px 20px;
+}
+.logo-title{
+  font-family:'Rajdhani',sans-serif;
+  font-size:clamp(22px,5vw,38px);
+  font-weight:700;
+  background:linear-gradient(135deg,var(--purple2),var(--pink),var(--gold));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:2px;
+  text-shadow:none;
+  filter:drop-shadow(0 0 20px rgba(155,48,255,0.5));
+}
+.logo-sub{
+  font-size:11px;
+  color:var(--text2);
+  letter-spacing:4px;
+  margin-top:4px;
+}
+
+/* ===== AVISO ===== */
+.aviso-box{
+  background:linear-gradient(135deg,rgba(255,40,40,0.1),rgba(180,0,100,0.1));
+  border:1px solid rgba(255,40,40,0.4);
+  border-radius:10px;
+  padding:12px 18px;
+  text-align:center;
+  font-size:12px;
+  font-weight:600;
+  color:#ff8080;
+  letter-spacing:1px;
+  max-width:500px;
+  margin:0 auto 25px;
+  animation:pulse-border 2s ease-in-out infinite;
+}
+@keyframes pulse-border{
+  0%,100%{box-shadow:0 0 8px rgba(255,40,40,0.2);}
+  50%{box-shadow:0 0 18px rgba(255,40,40,0.5);}
+}
+
+/* ===== CARDS ===== */
+.card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--purple),transparent);
+}
+.card-title{
+  font-family:'Rajdhani',sans-serif;
+  font-size:18px;
+  font-weight:700;
+  color:var(--purple2);
+  letter-spacing:1px;
+  margin-bottom:15px;
+  display:flex;align-items:center;gap:8px;
+}
+
+/* ===== BOTÕES ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 24px;
+  border:none;border-radius:10px;
+  font-family:'Exo 2',sans-serif;
+  font-size:14px;font-weight:600;
+  cursor:pointer;
+  transition:all 0.2s;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.btn:active{transform:scale(0.97);}
+.btn-purple{
+  background:linear-gradient(135deg,var(--purple3),var(--purple));
+  color:#fff;
+  box-shadow:0 4px 20px rgba(155,48,255,0.4);
+}
+.btn-purple:hover{box-shadow:0 6px 28px rgba(155,48,255,0.7);filter:brightness(1.1);}
+.btn-pink{
+  background:linear-gradient(135deg,#cc00aa,var(--pink));
+  color:#fff;
+  box-shadow:0 4px 20px rgba(255,40,204,0.4);
+}
+.btn-pink:hover{box-shadow:0 6px 28px rgba(255,40,204,0.7);}
+.btn-green{background:linear-gradient(135deg,#00aa55,var(--green));color:#000;box-shadow:0 4px 15px rgba(0,255,136,0.3);}
+.btn-red{background:linear-gradient(135deg,#aa0022,var(--red));color:#fff;box-shadow:0 4px 15px rgba(255,51,85,0.3);}
+.btn-orange{background:linear-gradient(135deg,#cc5500,var(--orange));color:#fff;}
+.btn-ghost{background:transparent;color:var(--purple2);border:1px solid var(--border2);}
+.btn-ghost:hover{background:rgba(155,48,255,0.15);}
+.btn-sm{padding:7px 14px;font-size:12px;border-radius:7px;}
+.btn-full{width:100%;}
+.btn-back{
+  background:transparent;
+  color:var(--text2);
+  border:1px solid var(--border);
+  padding:8px 16px;
+  border-radius:8px;
+  font-size:12px;
+  cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:all 0.2s;
+  font-family:'Exo 2',sans-serif;
+}
+.btn-back:hover{color:var(--purple2);border-color:var(--purple2);}
+
+/* ===== INPUTS ===== */
+.inp{
+  width:100%;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:12px 15px;
+  color:var(--text);
+  font-family:'Exo 2',sans-serif;
+  font-size:14px;
+  transition:border-color 0.2s;
+  outline:none;
+}
+.inp:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(155,48,255,0.15);}
+.inp::placeholder{color:var(--text2);}
+label.lbl{display:block;font-size:12px;color:var(--text2);margin-bottom:6px;letter-spacing:1px;text-transform:uppercase;}
+.field{margin-bottom:16px;}
+
+/* ===== BOTÃO SECRETO ADMIN ===== */
+#btn-secret{
+  position:fixed;bottom:70px;right:12px;
+  width:18px;height:18px;
+  background:rgba(100,0,200,0.15);
+  border:1px solid rgba(100,0,200,0.2);
+  border-radius:50%;
+  cursor:pointer;
+  z-index:9999;
+  transition:all 0.3s;
+}
+#btn-secret:hover{background:rgba(155,48,255,0.4);transform:scale(1.3);}
+
+/* ===== FOOTER ===== */
+.footer-credits{
+  text-align:center;
+  padding:18px 10px;
+  border-top:1px solid var(--border);
+  margin-top:auto;
+  font-size:10px;
+  color:var(--text2);
+  line-height:1.8;
+  letter-spacing:0.5px;
+}
+.footer-credits span{color:var(--purple2);}
+
+/* ===== BADGE / STATUS ===== */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 10px;
+  border-radius:20px;
+  font-size:11px;font-weight:600;
+}
+.badge-green{background:rgba(0,255,136,0.15);color:var(--green);border:1px solid rgba(0,255,136,0.3);}
+.badge-red{background:rgba(255,51,85,0.15);color:var(--red);border:1px solid rgba(255,51,85,0.3);}
+.badge-orange{background:rgba(255,136,0,0.15);color:var(--orange);border:1px solid rgba(255,136,0,0.3);}
+.badge-purple{background:rgba(155,48,255,0.15);color:var(--purple2);border:1px solid var(--border);}
+
+/* ===== NOTIF DOT ===== */
+.notif-dot{
+  width:9px;height:9px;
+  background:var(--red);
+  border-radius:50%;
+  display:inline-block;
+  box-shadow:0 0 8px var(--red);
+  animation:blink 1.2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}};
+
+/* ===== TABS ===== */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:20px;}
+.tab{
+  padding:9px 18px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-size:12px;
+  color:var(--text2);
+  cursor:pointer;
+  transition:all 0.2s;
+  font-family:'Exo 2',sans-serif;
+  font-weight:600;
+  letter-spacing:0.5px;
+}
+.tab.active,.tab:hover{background:rgba(155,48,255,0.2);color:var(--purple2);border-color:var(--purple);}
+
+/* ===== DIVIDER ===== */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:20px 0;}
+
+/* ===== GRID ===== */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;}
+@media(max-width:500px){.grid-2{grid-template-columns:1fr;}}
+
+/* ===== COUNTDOWN ===== */
+.countdown-box{
+  background:linear-gradient(135deg,rgba(155,48,255,0.15),rgba(255,40,204,0.1));
+  border:1px solid var(--border2);
+  border-radius:14px;
+  padding:18px;
+  text-align:center;
+  margin-bottom:20px;
+}
+.countdown-label{font-size:11px;color:var(--text2);letter-spacing:2px;text-transform:uppercase;}
+.countdown-value{
+  font-family:'Rajdhani',sans-serif;
+  font-size:32px;
+  font-weight:700;
+  color:var(--purple2);
+  letter-spacing:2px;
+  filter:drop-shadow(0 0 10px rgba(155,48,255,0.6));
+}
+
+/* ===== PEDIDO ITEM ===== */
+.pedido-item{
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px;
+  margin-bottom:10px;
+}
+.pedido-item:hover{border-color:var(--purple);}
+
+/* ===== CONFIG FIELD ===== */
+.cfg-row{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:10px;
+}
+.cfg-label{
+  font-size:12px;color:var(--text2);
+  min-width:160px;flex-shrink:0;
+}
+.cfg-inp{
+  flex:1;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:8px 12px;
+  color:var(--text);
+  font-size:13px;
+  font-family:'Exo 2',sans-serif;
+  outline:none;
+}
+.cfg-inp:focus{border-color:var(--purple);}
+
+/* ===== ANIMAÇÃO ENTRADA ===== */
+.fade-in{animation:fadeIn 0.4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===== GALERIA ===== */
+.media-item{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+}
+.media-img{width:100%;height:140px;object-fit:cover;display:block;}
+.media-info{padding:10px;}
+.media-title{font-size:13px;font-weight:600;color:var(--text);}
+.media-desc{font-size:11px;color:var(--text2);margin-top:3px;}
+
+/* ===== MODAL ===== */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.8);
+  z-index:1000;
+  display:none;
+  align-items:center;justify-content:center;
+  padding:20px;
+}
+.modal-overlay.open{display:flex;}
+.modal-box{
+  background:var(--bg-card2);
+  border:1px solid var(--border2);
+  border-radius:16px;
+  padding:24px;
+  width:100%;max-width:400px;
+  position:relative;
+  animation:fadeIn 0.3s ease;
+}
+.modal-title{
+  font-family:'Rajdhani',sans-serif;
+  font-size:20px;font-weight:700;
+  color:var(--purple2);
+  margin-bottom:18px;
+  letter-spacing:1px;
+}
+
+/* ===== USUÁRIO ATIVO ===== */
+.user-item{
+  background:rgba(0,255,136,0.04);
+  border:1px solid rgba(0,255,136,0.2);
+  border-radius:10px;
+  padding:14px;
+  margin-bottom:10px;
+}
+
+/* ===== UPLOAD AREA ===== */
+.upload-area{
+  border:2px dashed var(--border2);
+  border-radius:12px;
+  padding:30px;
+  text-align:center;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.upload-area:hover{background:rgba(155,48,255,0.08);border-color:var(--purple);}
+.upload-area input{display:none;}
+
+/* ===== SELECTOR APARELHO ===== */
+.device-btn{
+  background:var(--bg-card2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:25px 15px;
+  text-align:center;
+  cursor:pointer;
+  transition:all 0.25s;
+}
+.device-btn:hover,.device-btn.selected{
+  border-color:var(--purple2);
+  background:rgba(155,48,255,0.15);
+  box-shadow:0 0 20px rgba(155,48,255,0.25);
+}
+.device-icon{font-size:40px;margin-bottom:10px;}
+.device-name{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:var(--purple2);}
+
+/* ===== CONFIG VIEWER ===== */
+.cfg-viewer-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0;
+  border-bottom:1px solid rgba(155,48,255,0.1);
+}
+.cfg-viewer-row:last-child{border-bottom:none;}
+.cfg-viewer-key{font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;}
+.cfg-viewer-val{
+  font-family:'Rajdhani',sans-serif;
+  font-size:16px;font-weight:700;
+  color:var(--gold);
+  background:rgba(255,215,0,0.08);
+  padding:4px 10px;
+  border-radius:6px;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:background 0.2s;
+}
+.cfg-viewer-val:hover{background:rgba(255,215,0,0.18);}
+
+/* ===== AVISOS CLIENTE ===== */
+.aviso-cliente{
+  background:linear-gradient(135deg,rgba(155,48,255,0.12),rgba(255,40,204,0.08));
+  border-left:3px solid var(--purple);
+  border-radius:0 10px 10px 0;
+  padding:12px 16px;
+  margin-bottom:10px;
+  font-size:13px;
+}
+
+/* ===== TEMPO ACESSO BUTTONS ===== */
+.tempo-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+.tempo-btn{
+  background:rgba(155,48,255,0.1);
+  border:1px solid var(--border2);
+  border-radius:8px;
+  padding:8px 14px;
+  font-size:12px;color:var(--purple2);
+  cursor:pointer;
+  font-family:'Exo 2',sans-serif;
+  font-weight:600;
+  transition:all 0.2s;
+}
+.tempo-btn:hover,.tempo-btn.selected{background:rgba(155,48,255,0.3);border-color:var(--purple2);color:#fff;}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg-deep);}
+::-webkit-scrollbar-thumb{background:var(--purple3);border-radius:4px;}
+
+/* ===== ADMIN MENU ===== */
+.admin-menu{
+  display:flex;gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.admin-menu-btn{
+  padding:9px 14px;
+  background:rgba(155,48,255,0.1);
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-size:12px;color:var(--text2);
+  cursor:pointer;
+  transition:all 0.2s;
+  font-family:'Exo 2',sans-serif;
+  font-weight:600;
+  position:relative;
+}
+.admin-menu-btn.active,.admin-menu-btn:hover{background:rgba(155,48,255,0.25);color:var(--purple2);border-color:var(--purple);}
+.n-badge{
+  position:absolute;top:-4px;right:-4px;
+  background:var(--red);
+  color:#fff;
+  border-radius:50%;
+  width:16px;height:16px;
+  font-size:9px;
+  display:flex;align-items:center;justify-content:center;
+  display:none;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== BOTÃO SECRETO ADMIN ===== -->
+<div id="btn-secret" title=""></div>
+
+<!-- ===== MODAL TEMPO ACESSO ===== -->
+<div class="modal-overlay" id="modal-tempo">
+  <div class="modal-box">
+    <div class="modal-title">⏱ ESCOLHER TEMPO DE ACESSO</div>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:12px;">Usuário: <span id="modal-user-nome" style="color:var(--purple2);font-weight:700;"></span></p>
+    <div class="tempo-grid">
+      <div class="tempo-btn" data-min="2880">2 DIAS</div>
+      <div class="tempo-btn" data-min="10080">7 DIAS</div>
+      <div class="tempo-btn" data-min="21600">15 DIAS</div>
+      <div class="tempo-btn" data-min="28800">20 DIAS</div>
+      <div class="tempo-btn" data-min="43200">30 DIAS</div>
+      <div class="tempo-btn" data-custom="hora">POR HORA</div>
+      <div class="tempo-btn" data-custom="minuto">POR MINUTO</div>
+    </div>
+    <div id="custom-tempo-box" style="display:none;margin:10px 0;">
+      <label class="lbl">Quantidade</label>
+      <input class="inp" id="custom-tempo-val" type="number" min="1" placeholder="Ex: 5">
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px;">
+      <button class="btn btn-green btn-sm" onclick="confirmarAcesso()">✅ CONFIRMAR</button>
+      <button class="btn btn-ghost btn-sm" onclick="fecharModal('modal-tempo')">CANCELAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TELA INICIAL ===== -->
+<div class="screen active fade-in" id="screen-home">
+  <div class="logo-header">
+    <div class="logo-title">⚡ ELNEXUS PREMIUM</div>
+    <div class="logo-sub">SISTEMA EXCLUSIVO DE CONFIGURAÇÕES</div>
+  </div>
+  <div class="aviso-box">
+    🔒 SUA KEY É 100% EXCLUSIVA! NÃO COMPARTILHE.<br>
+    SE USADA EM OUTRO APARELHO SERÁ BLOQUEADA.
+  </div>
+
+  <div style="max-width:400px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding:0 10px;">
+    <button class="btn btn-purple btn-full" onclick="goto('screen-criar-key')" style="padding:16px;">
+      🟣 CRIAR MINHA KEY DE ACESSO
+    </button>
+    <button class="btn btn-pink btn-full" onclick="goto('screen-login')" style="padding:16px;">
+      🔓 FAZER LOGIN
+    </button>
+  </div>
+
+  <div style="flex:1;"></div>
+  <footer-credits></footer-credits>
+  <div class="footer-credits">
+    © ELNEXUS PREMIUM | DONO-FUNDADOR: <span>ELNEXUS</span><br>
+    © SUB-DONO: <span>Er_r07</span><br>
+    INSTAGRAM: <span>@elnexus.ff</span> | CONTATO: <span>contatoelnexus@gmail.com</span>
+  </div>
+</div>
+
+<!-- ===== TELA CRIAR KEY ===== -->
+<div class="screen fade-in" id="screen-criar-key">
+  <div style="padding:10px 0 20px;">
+    <button class="btn-back" onclick="goto('screen-home')">← VOLTAR</button>
+  </div>
+  <div class="logo-header" style="padding-top:0;">
+    <div class="logo-title" style="font-size:24px;">📋 SOLICITAR ACESSO</div>
+  </div>
+  <div style="max-width:400px;width:100%;margin:0 auto;padding:0 10px;">
+    <div class="card">
+      <div class="card-title">🔑 Dados para criação de KEY</div>
+      <div class="field">
+        <label class="lbl">SEU APELIDO / NICK</label>
+        <input class="inp" id="input-apelido" placeholder="Ex: Gamer123" maxlength="30">
+      </div>
+      <div class="field">
+        <label class="lbl">SUA KEY DE ACESSO</label>
+        <input class="inp" id="input-key-criar" placeholder="Crie uma key única ex: NEXUS-XXXXX" maxlength="40">
+      </div>
+      <button class="btn btn-purple btn-full" onclick="enviarPedido()" style="margin-top:6px;">
+        📨 ENVIAR SOLICITAÇÃO
+      </button>
+    </div>
+    <div id="msg-pedido-ok" style="display:none;margin-top:16px;" class="card">
+      <div style="text-align:center;padding:10px 0;">
+        <div style="font-size:36px;margin-bottom:10px;">⏳</div>
+        <p style="color:var(--purple2);font-weight:600;font-size:14px;">Aguarde, o ELNEXUS irá analisar e liberar seu acesso em breve</p>
+        <button class="btn btn-ghost btn-sm" style="margin-top:14px;" onclick="goto('screen-home')">← VOLTAR</button>
+      </div>
+    </div>
+  </div>
+  <div style="flex:1;"></div>
+  <div class="footer-credits">
+    © ELNEXUS PREMIUM | DONO-FUNDADOR: <span>ELNEXUS</span><br>
+    © SUB-DONO: <span>Er_r07</span> | INSTAGRAM: <span>@elnexus.ff</span>
+  </div>
+</div>
+
+<!-- ===== TELA LOGIN CLIENTE ===== -->
+<div class="screen fade-in" id="screen-login">
+  <div style="padding:10px 0 20px;">
+    <button class="btn-back" onclick="goto('screen-home')">← VOLTAR</button>
+  </div>
+  <div class="logo-header" style="padding-top:0;">
+    <div class="logo-title" style="font-size:24px;">🔓 FAZER LOGIN</div>
+  </div>
+  <div style="max-width:400px;width:100%;margin:0 auto;padding:0 10px;">
+    <div class="card">
+      <div class="card-title">🔑 Insira sua KEY</div>
+      <div class="field">
+        <label class="lbl">MINHA KEY DE ACESSO</label>
+        <input class="inp" id="input-key-login" placeholder="Digite sua KEY aqui...">
+      </div>
+      <div id="msg-login-erro" style="display:none;color:var(--red);font-size:12px;margin-bottom:10px;padding:8px;background:rgba(255,51,85,0.1);border-radius:7px;"></div>
+      <button class="btn btn-purple btn-full" onclick="fazerLogin()">ENTRAR</button>
+    </div>
+  </div>
+  <div style="flex:1;"></div>
+  <div class="footer-credits">
+    © ELNEXUS PREMIUM | DONO-FUNDADOR: <span>ELNEXUS</span><br>
+    © SUB-DONO: <span>Er_r07</span> | INSTAGRAM: <span>@elnexus.ff</span>
+  </div>
+</div>
+
+<!-- ===== TELA ADMIN LOGIN ===== -->
+<div class="screen fade-in" id="screen-admin-login">
+  <div style="padding:10px 0 20px;">
+    <button class="btn-back" onclick="goto('screen-home')">← VOLTAR</button>
+  </div>
+  <div class="logo-header" style="padding-top:0;">
+    <div class="logo-title" style="font-size:22px;">🔒 ACESSO RESTRITO</div>
+    <div class="logo-sub">PAINEL ADMINISTRATIVO</div>
+  </div>
+  <div style="max-width:360px;width:100%;margin:0 auto;padding:0 10px;">
+    <div class="card">
+      <div class="field">
+        <label class="lbl">USUÁRIO</label>
+        <input class="inp" id="adm-user" placeholder="Usuário admin" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="lbl">PIN DE ACESSO</label>
+        <input class="inp" id="adm-pin" type="password" placeholder="PIN secreto" autocomplete="off">
+      </div>
+      <div id="adm-erro" style="display:none;color:var(--red);font-size:12px;margin-bottom:10px;"></div>
+      <button class="btn btn-purple btn-full" onclick="loginAdmin()">🔓 ENTRAR NO PAINEL</button>
+    </div>
+  </div>
+  <div style="flex:1;"></div>
+  <div class="footer-credits">© ELNEXUS PREMIUM | ACESSO ADMINISTRATIVO</div>
+</div>
+
+<!-- ===== PAINEL ADMIN ===== -->
+<div class="screen fade-in" id="screen-admin">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+    <button class="btn-back" onclick="sairAdmin()">← SAIR DO PAINEL</button>
+    <div style="font-family:'Rajdhani',sans-serif;color:var(--purple2);font-size:16px;font-weight:700;">
+      ⚙️ PAINEL DONO — ELNEXUS
+    </div>
+  </div>
+
+  <div class="admin-menu">
+    <button class="admin-menu-btn active" id="admtab-pedidos" onclick="admTab('pedidos')">
+      📋 PEDIDOS
+      <span class="n-badge" id="badge-pedidos">0</span>
+    </button>
+    <button class="admin-menu-btn" id="admtab-usuarios" onclick="admTab('usuarios')">👥 USUÁRIOS ATIVOS</button>
+    <button class="admin-menu-btn" id="admtab-config" onclick="admTab('config')">⚙️ CONFIGURAÇÕES</button>
+    <button class="admin-menu-btn" id="admtab-galeria" onclick="admTab('galeria')">🖼️ GALERIA / AVISOS</button>
+  </div>
+
+  <!-- SECAO PEDIDOS -->
+  <div id="adm-sec-pedidos" class="fade-in">
+    <div class="card-title">📋 Solicitações de Acesso</div>
+    <div id="lista-pedidos">
+      <p style="color:var(--text2);font-size:13px;">Nenhum pedido ainda.</p>
+    </div>
+  </div>
+
+  <!-- SECAO USUARIOS -->
+  <div id="adm-sec-usuarios" style="display:none;" class="fade-in">
+    <div class="card-title">🟢 Usuários com Acesso Ativo</div>
+    <div id="lista-usuarios-ativos">
+      <p style="color:var(--text2);font-size:13px;">Nenhum usuário ativo.</p>
+    </div>
+  </div>
+
+  <!-- SECAO CONFIG -->
+  <div id="adm-sec-config" style="display:none;" class="fade-in">
+    <div class="card-title">⚙️ Editor de Configurações</div>
+    <div class="tabs" id="tabs-cfg">
+      <div class="tab active" onclick="cfgTab('android')">📱 ANDROID</div>
+      <div class="tab" onclick="cfgTab('ios')">🍎 iOS / IPHONE</div>
+    </div>
+    <div id="cfg-android">
+      <div id="cfg-form-android"></div>
+    </div>
+    <div id="cfg-ios" style="display:none;">
+      <div id="cfg-form-ios"></div>
+    </div>
+    <button class="btn btn-green btn-sm" style="margin-top:14px;" onclick="salvarConfigs()">💾 SALVAR CONFIGURAÇÕES</button>
+    <div id="msg-cfg-salvo" style="display:none;margin-top:10px;color:var(--green);font-size:13px;">✅ Configurações salvas com sucesso!</div>
+  </div>
+
+  <!-- SECAO GALERIA / AVISOS -->
+  <div id="adm-sec-galeria" style="display:none;" class="fade-in">
+    <div class="card-title">📢 Avisos para Clientes</div>
+    <div class="field">
+      <label class="lbl">NOVO AVISO / NOVIDADE / DICA</label>
+      <textarea class="inp" id="adm-aviso-texto" rows="3" placeholder="Escreva aqui o aviso que aparecerá para os clientes..."></textarea>
+    </div>
+    <button class="btn btn-purple btn-sm" onclick="adicionarAviso()">➕ ADICIONAR AVISO</button>
+    <div id="lista-avisos-adm" style="margin-top:14px;"></div>
+
+    <div class="divider"></div>
+    <div class="card-title">🖼️ Galeria de Métodos</div>
+    <div class="field">
+      <label class="lbl">TÍTULO DO CONTEÚDO</label>
+      <input class="inp" id="adm-media-titulo" placeholder="Título...">
+    </div>
+    <div class="field">
+      <label class="lbl">DESCRIÇÃO</label>
+      <input class="inp" id="adm-media-desc" placeholder="Breve descrição...">
+    </div>
+    <div class="upload-area" onclick="document.getElementById('adm-file-input').click()">
+      <input type="file" id="adm-file-input" accept="image/*,video/*" onchange="handleUpload(event)">
+      <div style="font-size:28px;margin-bottom:8px;">📁</div>
+      <p style="color:var(--text2);font-size:13px;">Clique para enviar imagem ou vídeo<br><span style="font-size:11px;color:var(--purple2);">JPG, PNG, GIF, MP4, MOV</span></p>
+    </div>
+    <div id="lista-galeria-adm" style="margin-top:14px;"></div>
+  </div>
+
+  <div style="flex:1;"></div>
+  <div class="footer-credits">
+    © ELNEXUS PREMIUM | PAINEL ADMINISTRATIVO | DONO: <span>ELNEXUS</span>
+  </div>
+</div>
+
+<!-- ===== ÁREA DO CLIENTE ===== -->
+<div class="screen fade-in" id="screen-cliente">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+    <div>
+      <div style="font-size:11px;color:var(--text2);letter-spacing:1px;">BEM-VINDO(A),</div>
+      <div id="cliente-nome" style="font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:var(--purple2);"></div>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="logoutCliente()">🚪 SAIR</button>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-box">
+    <div class="countdown-label">⏳ SEU ACESSO TERMINA EM</div>
+    <div class="countdown-value" id="countdown-display">-- : -- : --</div>
+    <div id="countdown-data" style="font-size:11px;color:var(--text2);margin-top:4px;"></div>
+  </div>
+
+  <!-- AVISOS DO DONO -->
+  <div id="sec-avisos-cliente" style="margin-bottom:16px;"></div>
+
+  <!-- ESCOLHA APARELHO -->
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-title">📱 ESCOLHA SEU APARELHO</div>
+    <div class="grid-2">
+      <div class="device-btn" id="dev-android" onclick="selecionarDispositivo('android')">
+        <div class="device-icon">🤖</div>
+        <div class="device-name">ANDROID</div>
+      </div>
+      <div class="device-btn" id="dev-ios" onclick="selecionarDispositivo('ios')">
+        <div class="device-icon">🍎</div>
+        <div class="device-name">iOS / iPHONE</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIGS DO DISPOSITIVO -->
+  <div id="sec-cfg-cliente" style="display:none;margin-bottom:16px;" class="card fade-in">
+    <div class="card-title" id="cfg-cliente-title">⚙️ CONFIGURAÇÕES</div>
+    <div id="cfg-cliente-content"></div>
+  </div>
+
+  <!-- GALERIA -->
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-title">🎬 MÉTODOS & ARQUIVOS</div>
+    <div id="galeria-cliente">
+      <p style="color:var(--text2);font-size:13px;">Nenhum conteúdo disponível ainda.</p>
+    </div>
+  </div>
+
+  <div style="flex:1;"></div>
+  <div class="footer-credits">
+    © ELNEXUS PREMIUM | DONO-FUNDADOR: <span>ELNEXUS</span><br>
+    © SUB-DONO: <span>Er_r07</span> | INSTAGRAM: <span>@elnexus.ff</span> | CONTATO: <span>contatoelnexus@gmail.com</span>
+  </div>
+</div>
+
+<!-- ===== TELA EXPIRADO ===== -->
+<div class="screen fade-in" id="screen-expirado">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;">
+    <div style="font-size:60px;margin-bottom:16px;">⛔</div>
+    <div style="font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;color:var(--red);margin-bottom:10px;">ACESSO EXPIRADO</div>
+    <p style="color:var(--text2);font-size:13px;max-width:300px;margin-bottom:24px;">Seu período de acesso chegou ao fim. Entre em contato com o ELNEXUS para renovar.</p>
+    <button class="btn btn-purple" onclick="goto('screen-home')">🏠 VOLTAR AO INÍCIO</button>
+  </div>
+  <div class="footer-credits">
+    © ELNEXUS PREMIUM | INSTAGRAM: <span>@elnexus.ff</span>
+  </div>
+</div>
+
+<script>
+// ===== DADOS E ESTADO =====
+const ADMIN_USER = 'elnexusff';
+const ADMIN_PIN  = '499890396732010';
+
+// Carrega ou inicializa o estado persistente
+function loadState(){
+  try{ return JSON.parse(localStorage.getItem('elnexus_state'))||{}; }catch(e){ return {}; }
+}
+function saveState(s){ localStorage.setItem('elnexus_state', JSON.stringify(s)); }
+
+let state = loadState();
+if(!state.pedidos) state.pedidos = [];
+if(!state.usuarios) state.usuarios = [];
+if(!state.configs){
+  state.configs = {
+    android:{
+      dpi_baixo:'456', dpi_medio:'776', dpi_alto:'923',
+      tamanho_botao:'', botao_freestyle:'19', botao_player:'',
+      sensibilidade_geral:'', mira_ads:'', free_look:'',
+      codigo_hud:'', extra1:'', extra2:'', extra3:''
+    },
+    ios:{
+      dpi_baixo:'', dpi_medio:'', dpi_alto:'',
+      tamanho_botao:'', botao_freestyle:'', botao_player:'',
+      sensibilidade_geral:'', mira_ads:'', free_look:'',
+      codigo_hud:'', extra1:'', extra2:'', extra3:''
+    }
+  };
+}
+if(!state.galeria) state.galeria = [];
+if(!state.avisos)  state.avisos  = [];
+saveState(state);
+
+// Labels das configurações
+const CFG_LABELS = {
+  dpi_baixo:'DPI BAIXO', dpi_medio:'DPI MÉDIO', dpi_alto:'DPI ALTO',
+  tamanho_botao:'TAMANHO DO BOTÃO', botao_freestyle:'BOTÃO FREESTYLE',
+  botao_player:'BOTÃO PLAYER', sensibilidade_geral:'SENSIBILIDADE GERAL',
+  mira_ads:'MIRA (ADS)', free_look:'FREE LOOK',
+  codigo_hud:'CÓDIGO HUD', extra1:'EXTRA 1', extra2:'EXTRA 2', extra3:'EXTRA 3'
+};
+
+let currentScreen = 'screen-home';
+let selectedTempoMin = null;
+let selectedTempoPedidoIdx = null;
+let customTempoMode = null;
+let countdownInterval = null;
+let clienteLogado = null;
+
+// ===== NAVEGAÇÃO =====
+function goto(id){
+  document.getElementById(currentScreen).classList.remove('active');
+  document.getElementById(id).classList.add('active','fade-in');
+  currentScreen = id;
+  window.scrollTo(0,0);
+}
+
+// ===== BOTÃO SECRETO =====
+document.getElementById('btn-secret').addEventListener('click',()=>goto('screen-admin-login'));
+
+// ===== CRIAR KEY =====
+function enviarPedido(){
+  const apelido = document.getElementById('input-apelido').value.trim();
+  const key     = document.getElementById('input-key-criar').value.trim();
+  if(!apelido||!key){ alert('Preencha apelido e key!'); return; }
+
+  // Verifica key duplicada
+  if(state.pedidos.find(p=>p.key===key)||state.usuarios.find(u=>u.key===key)){
+    alert('Essa KEY já existe. Crie uma diferente.'); return;
+  }
+
+  state = loadState();
+  if(!state.pedidos) state.pedidos=[];
+  state.pedidos.push({
+    apelido, key,
+    status:'pendente',
+    data: new Date().toLocaleString('pt-BR'),
+    localizacao:'Brasil / Manaus'
+  });
+  saveState(state);
+  document.getElementById('msg-pedido-ok').style.display='block';
+  document.getElementById('input-apelido').value='';
+  document.getElementById('input-key-criar').value='';
+  atualizarBadgePedidos();
+}
+
+// ===== LOGIN CLIENTE =====
+function fazerLogin(){
+  state = loadState();
+  const key = document.getElementById('input-key-login').value.trim();
+  const err = document.getElementById('msg-login-erro');
+  err.style.display='none';
+  if(!key){ err.textContent='Digite sua KEY.'; err.style.display='block'; return; }
+
+  const usuario = state.usuarios.find(u=>u.key===key);
+  if(usuario){
+    const agora = Date.now();
+    if(usuario.expiraEm && agora > usuario.expiraEm){
+      err.textContent='⛔ Seu acesso expirou. Entre em contato com o ELNEXUS.';
+      err.style.display='block'; return;
+    }
+    clienteLogado = usuario;
+    localStorage.setItem('elnexus_cliente_key', key);
+    abrirAreaCliente(usuario);
+    return;
+  }
+
+  const pedido = state.pedidos.find(p=>p.key===key);
+  if(pedido){
+    if(pedido.status==='pendente'){
+      err.textContent='⏳ Seu acesso ainda está pendente. Aguarde a aprovação do ELNEXUS.';
+    } else {
+      err.textContent='❌ Acesso recusado. Entre em contato com o ELNEXUS.';
+    }
+    err.style.display='block';
+    return;
+  }
+  err.textContent='❌ KEY não encontrada. Verifique e tente novamente.';
+  err.style.display='block';
+}
+
+// ===== ÁREA DO CLIENTE =====
+function abrirAreaCliente(u){
+  state = loadState();
+  document.getElementById('cliente-nome').textContent = u.apelido.toUpperCase();
+  iniciarContagem(u);
+  renderAvisosCliente();
+  renderGaleriaCliente();
+  document.getElementById('sec-cfg-cliente').style.display='none';
+  document.getElementById('dev-android').classList.remove('selected');
+  document.getElementById('dev-ios').classList.remove('selected');
+  goto('screen-cliente');
+}
+
+function iniciarContagem(u){
+  if(countdownInterval) clearInterval(countdownInterval);
+  const dataEl = document.getElementById('countdown-data');
+  const dispEl = document.getElementById('countdown-display');
+  if(!u.expiraEm){ dispEl.textContent='∞ ILIMITADO'; dataEl.textContent=''; return; }
+  function tick(){
+    const diff = u.expiraEm - Date.now();
+    if(diff<=0){
+      clearInterval(countdownInterval);
+      goto('screen-expirado');
+      return;
+    }
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor((diff%86400000)/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+    dispEl.textContent = d>0 ? `${d}d ${h}h ${m}m ${s}s` : `${h}h ${m}m ${s}s`;
+    dataEl.textContent = 'Vence em: '+ new Date(u.expiraEm).toLocaleString('pt-BR');
+  }
+  tick();
+  countdownInterval = setInterval(tick,1000);
+}
+
+function selecionarDispositivo(tipo){
+  state = loadState();
+  document.getElementById('dev-android').classList.remove('selected');
+  document.getElementById('dev-ios').classList.remove('selected');
+  document.getElementById('dev-'+tipo).classList.add('selected');
+  const cfgs = state.configs[tipo]||{};
+  const title = tipo==='android'?'🤖 CONFIGURAÇÕES ANDROID':'🍎 CONFIGURAÇÕES iOS';
+  document.getElementById('cfg-cliente-title').textContent = title;
+  let html='';
+  for(const k in CFG_LABELS){
+    const v = cfgs[k]||'—';
+    html+=`<div class="cfg-viewer-row">
+      <span class="cfg-viewer-key">${CFG_LABELS[k]}</span>
+      <span class="cfg-viewer-val" title="Clique para copiar" onclick="copiarValor('${v}')">${v}</span>
+    </div>`;
+  }
+  document.getElementById('cfg-cliente-content').innerHTML = html;
+  document.getElementById('sec-cfg-cliente').style.display='block';
+}
+
+function copiarValor(v){
+  navigator.clipboard.writeText(v).then(()=>{
+    const el=event.target; const orig=el.textContent;
+    el.textContent='✅ COPIADO!'; el.style.color='var(--green)';
+    setTimeout(()=>{ el.textContent=orig; el.style.color=''; },1200);
+  }).catch(()=>{});
+}
+
+function renderAvisosCliente(){
+  state = loadState();
+  const c = document.getElementById('sec-avisos-cliente');
+  if(!state.avisos||!state.avisos.length){ c.innerHTML=''; return; }
+  c.innerHTML = state.avisos.map(a=>`
+    <div class="aviso-cliente">
+      <div style="font-size:10px;color:var(--text2);margin-bottom:4px;">${a.data||''}</div>
+      <div style="font-size:13px;">${a.texto}</div>
+    </div>
+  `).join('');
+}
+
+function renderGaleriaCliente(){
+  state = loadState();
+  const c = document.getElementById('galeria-cliente');
+  if(!state.galeria||!state.galeria.length){
+    c.innerHTML='<p style="color:var(--text2);font-size:13px;">Nenhum conteúdo disponível ainda.</p>'; return;
+  }
+  c.innerHTML = `<div class="grid-2" style="gap:10px;">` +
+    state.galeria.map(m=>`
+      <div class="media-item">
+        ${m.tipo==='imagem'
+          ? `<img src="${m.src}" class="media-img" alt="${m.titulo}">`
+          : `<video src="${m.src}" class="media-img" controls style="height:140px;width:100%;object-fit:cover;"></video>`
+        }
+        <div class="media-info">
+          <div class="media-title">${m.titulo}</div>
+          <div class="media-desc">${m.descricao}</div>
+          <a href="${m.src}" download="${m.titulo}" style="font-size:11px;color:var(--purple2);">⬇️ Baixar</a>
+        </div>
+      </div>
+    `).join('')+`</div>`;
+}
+
+function logoutCliente(){
+  localStorage.removeItem('elnexus_cliente_key');
+  if(countdownInterval) clearInterval(countdownInterval);
+  clienteLogado=null;
+  goto('screen-home');
+}
+
+// ===== LOGIN ADMIN =====
+function loginAdmin(){
+  const u = document.getElementById('adm-user').value.trim();
+  const p = document.getElementById('adm-pin').value.trim();
+  const e = document.getElementById('adm-erro');
+  e.style.display='none';
+  if(u===ADMIN_USER && p===ADMIN_PIN){
+    abrirPainel();
+  } else {
+    e.textContent='❌ Usuário ou PIN incorretos.';
+    e.style.display='block';
+  }
+}
+
+function abrirPainel(){
+  admTab('pedidos');
+  renderConfigs();
+  renderAvisosAdm();
+  renderGaleriaAdm();
+  atualizarBadgePedidos();
+  goto('screen-admin');
+}
+
+function sairAdmin(){
+  document.getElementById('adm-user').value='';
+  document.getElementById('adm-pin').value='';
+  goto('screen-home');
+}
+
+// ===== TABS ADMIN =====
+function admTab(tab){
+  ['pedidos','usuarios','config','galeria'].forEach(t=>{
+    document.getElementById('adm-sec-'+t).style.display='none';
+    document.getElementById('admtab-'+t).classList.remove('active');
+  });
+  document.getElementById('adm-sec-'+tab).style.display='block';
+  document.getElementById('admtab-'+tab).classList.add('active');
+  if(tab==='pedidos') renderPedidos();
+  if(tab==='usuarios') renderUsuariosAtivos();
+  if(tab==='config') renderConfigs();
+  if(tab==='galeria'){ renderAvisosAdm(); renderGaleriaAdm(); }
+}
+
+// ===== PEDIDOS =====
+function renderPedidos(){
+  state = loadState();
+  const c = document.getElementById('lista-pedidos');
+  const pending = state.pedidos.filter(p=>p.status==='pendente');
+  if(!pending.length){ c.innerHTML='<p style="color:var(--text2);font-size:13px;">Nenhum pedido pendente.</p>'; return; }
+  c.innerHTML = pending.map((p,i)=>{
+    const idx = state.pedidos.indexOf(p);
+    return `<div class="pedido-item fade-in">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div>
+          <div style="font-weight:700;font-size:14px;color:var(--purple2);">👤 ${p.apelido}</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:2px;">KEY: <span style="color:var(--gold);">${p.key}</span></div>
+          <div style="font-size:11px;color:var(--text2);">📅 ${p.data} — 📍 ${p.localizacao||'N/D'}</div>
+        </div>
+        <span class="badge badge-orange">⏳ PENDENTE</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-green btn-sm" onclick="abrirModalTempo(${idx})">✅ ACEITAR</button>
+        <button class="btn btn-red btn-sm" onclick="recusarPedido(${idx})">❌ RECUSAR</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function atualizarBadgePedidos(){
+  state = loadState();
+  const n = (state.pedidos||[]).filter(p=>p.status==='pendente').length;
+  const b = document.getElementById('badge-pedidos');
+  b.textContent = n;
+  b.style.display = n>0?'flex':'none';
+}
+
+function recusarPedido(idx){
+  state = loadState();
+  if(!confirm('Recusar este pedido?')) return;
+  state.pedidos[idx].status = 'recusado';
+  saveState(state);
+  renderPedidos();
+  atualizarBadgePedidos();
+}
+
+// ===== MODAL TEMPO =====
+function abrirModalTempo(idx){
+  state = loadState();
+  selectedTempoPedidoIdx = idx;
+  selectedTempoMin = null;
+  customTempoMode = null;
+  document.getElementById('modal-user-nome').textContent = state.pedidos[idx].apelido;
+  document.querySelectorAll('.tempo-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('custom-tempo-box').style.display='none';
+  document.getElementById('custom-tempo-val').value='';
+  document.getElementById('modal-tempo').classList.add('open');
+}
+
+document.querySelectorAll('.tempo-btn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.tempo-btn').forEach(b=>b.classList.remove('selected'));
+    this.classList.add('selected');
+    if(this.dataset.min){
+      selectedTempoMin = parseInt(this.dataset.min);
+      customTempoMode = null;
+      document.getElementById('custom-tempo-box').style.display='none';
+    } else {
+      customTempoMode = this.dataset.custom;
+      selectedTempoMin = null;
+      document.getElementById('custom-tempo-box').style.display='block';
+    }
+  });
+});
+
+function confirmarAcesso(){
+  let minutos = selectedTempoMin;
+  if(customTempoMode){
+    const val = parseInt(document.getElementById('custom-tempo-val').value);
+    if(!val||val<1){ alert('Informe a quantidade!'); return; }
+    minutos = customTempoMode==='hora' ? val*60 : val;
+  }
+  if(!minutos){ alert('Selecione o tempo!'); return; }
+  state = loadState();
+  const pedido = state.pedidos[selectedTempoPedidoIdx];
+  pedido.status = 'aceito';
+  const expiraEm = Date.now() + minutos*60*1000;
+  state.usuarios.push({
+    apelido: pedido.apelido,
+    key: pedido.key,
+    expiraEm,
+    dataInicio: new Date().toLocaleString('pt-BR'),
+    dataVencimento: new Date(expiraEm).toLocaleString('pt-BR')
+  });
+  saveState(state);
+  fecharModal('modal-tempo');
+  renderPedidos();
+  atualizarBadgePedidos();
+  alert('✅ Acesso liberado para: '+pedido.apelido);
+}
+
+function fecharModal(id){ document.getElementById(id).classList.remove('open'); }
+
+// ===== USUÁRIOS ATIVOS =====
+function renderUsuariosAtivos(){
+  state = loadState();
+  const c = document.getElementById('lista-usuarios-ativos');
+  const ativos = state.usuarios.filter(u=>!u.expiraEm||u.expiraEm>Date.now());
+  if(!ativos.length){ c.innerHTML='<p style="color:var(--text2);font-size:13px;">Nenhum usuário ativo.</p>'; return; }
+  c.innerHTML = ativos.map(u=>{
+    const idx = state.usuarios.indexOf(u);
+    const diff = u.expiraEm ? u.expiraEm - Date.now() : Infinity;
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor((diff%86400000)/3600000);
+    const restante = isFinite(diff) ? `${d}d ${h}h` : '∞';
+    return `<div class="user-item fade-in">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+        <div>
+          <div style="font-weight:700;font-size:14px;color:var(--green);">✅ ${u.apelido}</div>
+          <div style="font-size:11px;color:var(--text2);">KEY: <span style="color:var(--gold);">${u.key}</span></div>
+          <div style="font-size:11px;color:var(--text2);">⏳ Restante: <b style="color:var(--purple2);">${restante}</b></div>
+          <div style="font-size:11px;color:var(--text2);">📅 Vence: ${u.dataVencimento||'∞'}</div>
+        </div>
+        <button class="btn btn-red btn-sm" onclick="removerAcesso(${idx})">🚫 REMOVER</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function removerAcesso(idx){
+  if(!confirm('Remover acesso deste usuário?')) return;
+  state = loadState();
+  state.usuarios.splice(idx,1);
+  saveState(state);
+  renderUsuariosAtivos();
+}
+
+// ===== CONFIGURAÇÕES (EDITOR) =====
+function renderConfigs(){
+  state = loadState();
+  ['android','ios'].forEach(tipo=>{
+    const cfgs = state.configs[tipo]||{};
+    const el = document.getElementById('cfg-form-'+tipo);
+    el.innerHTML = Object.keys(CFG_LABELS).map(k=>`
+      <div class="cfg-row">
+        <span class="cfg-label">${CFG_LABELS[k]}</span>
+        <input class="cfg-inp" id="cfg-${tipo}-${k}" value="${cfgs[k]||''}" placeholder="—">
+      </div>
+    `).join('');
+  });
+}
+
+function cfgTab(tipo){
+  document.getElementById('cfg-android').style.display = tipo==='android'?'block':'none';
+  document.getElementById('cfg-ios').style.display     = tipo==='ios'?'block':'none';
+  document.querySelectorAll('#tabs-cfg .tab').forEach((t,i)=>{
+    t.classList.toggle('active', (i===0&&tipo==='android')||(i===1&&tipo==='ios'));
+  });
+}
+
+function salvarConfigs(){
+  state = loadState();
+  ['android','ios'].forEach(tipo=>{
+    Object.keys(CFG_LABELS).forEach(k=>{
+      const el = document.getElementById('cfg-'+tipo+'-'+k);
+      if(el) state.configs[tipo][k] = el.value;
+    });
+  });
+  saveState(state);
+  const msg = document.getElementById('msg-cfg-salvo');
+  msg.style.display='block';
+  setTimeout(()=>msg.style.display='none',2500);
+}
+
+// ===== AVISOS =====
+function adicionarAviso(){
+  const txt = document.getElementById('adm-aviso-texto').value.trim();
+  if(!txt) return;
+  state = loadState();
+  state.avisos.unshift({ texto:txt, data:new Date().toLocaleString('pt-BR') });
+  saveState(state);
+  document.getElementById('adm-aviso-texto').value='';
+  renderAvisosAdm();
+}
+
+function renderAvisosAdm(){
+  state = loadState();
+  const c = document.getElementById('lista-avisos-adm');
+  if(!state.avisos||!state.avisos.length){ c.innerHTML='<p style="color:var(--text2);font-size:12px;">Nenhum aviso ainda.</p>'; return; }
+  c.innerHTML = state.avisos.map((a,i)=>`
+    <div class="pedido-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <div>
+        <div style="font-size:12px;color:var(--text2);">${a.data}</div>
+        <div style="font-size:13px;margin-top:3px;">${a.texto}</div>
+      </div>
+      <button class="btn btn-red btn-sm" onclick="deletarAviso(${i})">🗑️</button>
+    </div>
+  `).join('');
+}
+
+function deletarAviso(i){
+  state = loadState();
+  state.avisos.splice(i,1);
+  saveState(state);
+  renderAvisosAdm();
+}
+
+// ===== GALERIA (UPLOAD) =====
+function handleUpload(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  const titulo = document.getElementById('adm-media-titulo').value.trim()||file.name;
+  const desc   = document.getElementById('adm-media-desc').value.trim()||'';
+  const tipo   = file.type.startsWith('video')?'video':'imagem';
+  const reader = new FileReader();
+  reader.onload = function(e){
+    state = loadState();
+    state.galeria.unshift({
+      titulo, descricao:desc, tipo,
+      src: e.target.result,
+      data: new Date().toLocaleString('pt-BR')
+    });
+    saveState(state);
+    document.getElementById('adm-media-titulo').value='';
+    document.getElementById('adm-media-desc').value='';
+    event.target.value='';
+    renderGaleriaAdm();
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderGaleriaAdm(){
+  state = loadState();
+  const c = document.getElementById('lista-galeria-adm');
+  if(!state.galeria||!state.galeria.length){
+    c.innerHTML='<p style="color:var(--text2);font-size:12px;">Nenhum arquivo enviado.</p>'; return;
+  }
+  c.innerHTML = `<div class="grid-2" style="gap:10px;">` +
+    state.galeria.map((m,i)=>`
+      <div class="media-item">
+        ${m.tipo==='imagem'
+          ? `<img src="${m.src}" class="media-img" alt="${m.titulo}">`
+          : `<video src="${m.src}" class="media-img" controls style="height:100px;width:100%;object-fit:cover;"></video>`
+        }
+        <div class="media-info">
+          <div class="media-title">${m.titulo}</div>
+          <div class="media-desc">${m.descricao}</div>
+          <div style="font-size:10px;color:var(--text2);margin-top:4px;">${m.data}</div>
+          <button class="btn btn-red btn-sm" style="margin-top:8px;" onclick="deletarGaleria(${i})">🗑️ Remover</button>
+        </div>
+      </div>
+    `).join('')+`</div>`;
+}
+
+function deletarGaleria(i){
+  state = loadState();
+  state.galeria.splice(i,1);
+  saveState(state);
+  renderGaleriaAdm();
+}
+
+// ===== AUTO LOGIN (key salva) =====
+window.addEventListener('DOMContentLoaded',()=>{
+  const savedKey = localStorage.getItem('elnexus_cliente_key');
+  if(savedKey){
+    const s = loadState();
+    const usuario = s.usuarios.find(u=>u.key===savedKey);
+    if(usuario && (!usuario.expiraEm||usuario.expiraEm>Date.now())){
+      clienteLogado = usuario;
+      abrirAreaCliente(usuario);
+    } else {
+      localStorage.removeItem('elnexus_cliente_key');
+    }
+  }
+  atualizarBadgePedidos();
+});
+</script>
+</body>
+</html>
